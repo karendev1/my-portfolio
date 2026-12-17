@@ -67,6 +67,17 @@ export default function ProjectDetailPage() {
           </div>
         </div>
 
+        {project.gallery && project.gallery.length > 0 && (
+          <section className="mb-12 grid gap-6 md:grid-cols-2" aria-label={`${project.title} screenshots`}>
+            {project.gallery.map((image) => (
+              <figure key={image.src} className="overflow-hidden rounded-xl border border-border bg-card/60">
+                <img src={image.src} alt={image.alt} className="aspect-[16/10] w-full object-cover" />
+                <figcaption className="px-4 py-3 text-sm text-muted-foreground">{image.caption}</figcaption>
+              </figure>
+            ))}
+          </section>
+        )}
+
         {/* Content sections */}
         <div className="space-y-12">
           <Section

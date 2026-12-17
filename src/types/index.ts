@@ -16,6 +16,7 @@ export interface Project {
   description: string;
   longDescription: string;
   image?: string;
+  gallery?: { src: string; alt: string; caption: string }[];
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
